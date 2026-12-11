@@ -1,13 +1,10 @@
 import mongoose from 'mongoose';
+import { isBlobDbActive, resolveConfiguredMongoUri, syncBlobState } from './blobStore.js';
 
 const globalCache = globalThis.__cs01MongoCache || (globalThis.__cs01MongoCache = { conn: null, promise: null });
 
 export function resolveMongoUri() {
-  const raw = process.env.MONGODB_URI || process.env.MONGO_URI || process.env.DATABASE_URL || '';
-  const cleaned = raw.trim().replace(/^["']|["']$/g, '');
-  if (cleaned) return cleaned;
-  if (process.env.VERCEL) return '';
-  return 'mongodb://127.0.0.1:27017/cs01_enterprise_ops';
+  return resolveConfiguredMongoUri();
 }
 
 function hasDatabaseInUri(uri) {
@@ -18,15 +15,14 @@ function hasDatabaseInUri(uri) {
 }
 
 export async function connectDB() {
+  if (isBlobDbActive()) {
+    await syncBlobState();
+    return { mode: 'vercel-blob' };
+  }
   if (mongoose.connection.readyState === 1) {
     return mongoose.connection;
   }
   const uri = resolveMongoUri();
-  if (!uri) {
-    throw new Error(
-      'MONGODB_URI is missing in Vercel Environment Variables. Add your MongoDB Atlas URI (mongodb+srv://...) in Vercel → Settings → Environment Variables and redeploy.'
-    );
-  }
   mongoose.set('strictQuery', true);
 
   if (!globalCache.promise) {

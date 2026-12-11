@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { createHybridModel } from '../config/blobStore.js';
 
 const { Schema } = mongoose;
 
@@ -400,25 +401,25 @@ const configRuleSchema = new Schema(
   { timestamps: true }
 );
 
-export const User = mongoose.model('User', userSchema);
-export const Product = mongoose.model('Product', productSchema);
-export const Material = mongoose.model('Material', materialSchema);
-export const BOM = mongoose.model('BOM', bomSchema);
-export const Inventory = mongoose.model('Inventory', inventorySchema);
-export const Vendor = mongoose.model('Vendor', vendorSchema);
-export const Exporter = mongoose.model('Exporter', exporterSchema);
-export const Quotation = mongoose.model('Quotation', quotationSchema);
-export const Vehicle = mongoose.model('Vehicle', vehicleSchema);
-export const Budget = mongoose.model('Budget', budgetSchema);
-export const Payment = mongoose.model('Payment', paymentSchema);
-export const Order = mongoose.model('Order', orderSchema);
-export const PurchaseRecommendation = mongoose.model('PurchaseRecommendation', purchaseRecommendationSchema);
-export const Delivery = mongoose.model('Delivery', deliverySchema);
-export const WorkflowTask = mongoose.model('WorkflowTask', workflowTaskSchema);
-export const WorkflowCheckpoint = mongoose.model('WorkflowCheckpoint', workflowCheckpointSchema);
-export const DecisionPassport = mongoose.model('DecisionPassport', decisionPassportSchema);
-export const Approval = mongoose.model('Approval', approvalSchema);
-export const AgentLog = mongoose.model('AgentLog', agentLogSchema);
-export const DemandHistory = mongoose.model('DemandHistory', demandHistorySchema);
-export const DeliveryHistory = mongoose.model('DeliveryHistory', deliveryHistorySchema);
-export const ConfigRule = mongoose.model('ConfigRule', configRuleSchema);
+export const User = createHybridModel('User', mongoose.model('User', userSchema));
+export const Product = createHybridModel('Product', mongoose.model('Product', productSchema));
+export const Material = createHybridModel('Material', mongoose.model('Material', materialSchema));
+export const BOM = createHybridModel('BOM', mongoose.model('BOM', bomSchema));
+export const Inventory = createHybridModel('Inventory', mongoose.model('Inventory', inventorySchema));
+export const Vendor = createHybridModel('Vendor', mongoose.model('Vendor', vendorSchema));
+export const Exporter = createHybridModel('Exporter', mongoose.model('Exporter', exporterSchema));
+export const Quotation = createHybridModel('Quotation', mongoose.model('Quotation', quotationSchema));
+export const Vehicle = createHybridModel('Vehicle', mongoose.model('Vehicle', vehicleSchema));
+export const Budget = createHybridModel('Budget', mongoose.model('Budget', budgetSchema));
+export const Payment = createHybridModel('Payment', mongoose.model('Payment', paymentSchema));
+export const Order = createHybridModel('Order', mongoose.model('Order', orderSchema));
+export const PurchaseRecommendation = createHybridModel('PurchaseRecommendation', mongoose.model('PurchaseRecommendation', purchaseRecommendationSchema));
+export const Delivery = createHybridModel('Delivery', mongoose.model('Delivery', deliverySchema));
+export const WorkflowTask = createHybridModel('WorkflowTask', mongoose.model('WorkflowTask', workflowTaskSchema));
+export const WorkflowCheckpoint = createHybridModel('WorkflowCheckpoint', mongoose.model('WorkflowCheckpoint', workflowCheckpointSchema));
+export const DecisionPassport = createHybridModel('DecisionPassport', mongoose.model('DecisionPassport', decisionPassportSchema));
+export const Approval = createHybridModel('Approval', mongoose.model('Approval', approvalSchema));
+export const AgentLog = createHybridModel('AgentLog', mongoose.model('AgentLog', agentLogSchema));
+export const DemandHistory = createHybridModel('DemandHistory', mongoose.model('DemandHistory', demandHistorySchema));
+export const DeliveryHistory = createHybridModel('DeliveryHistory', mongoose.model('DeliveryHistory', deliveryHistorySchema));
+export const ConfigRule = createHybridModel('ConfigRule', mongoose.model('ConfigRule', configRuleSchema));

@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { withBlobBatch } from '../config/blobStore.js';
 import {
   User,
   Product,
@@ -36,6 +37,7 @@ function createRng(seed = 42) {
 }
 
 export async function resetAndSeedDatabase() {
+  return withBlobBatch(async () => {
   const rng = createRng(42);
   const now = new Date();
   const addDays = (days) => new Date(now.getTime() + days * 86400000);
@@ -663,4 +665,5 @@ export async function resetAndSeedDatabase() {
     demandHistory: demandDocs.length,
     deliveryHistory: deliveryDocs.length,
   };
+  });
 }
